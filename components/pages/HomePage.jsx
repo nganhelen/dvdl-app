@@ -1,3 +1,5 @@
+"use client";
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import heroImg from "../../assets/hero.jpg";
 import aboutImg from "../../assets/about.jpg";
@@ -16,68 +18,110 @@ import footer from "../../assets/trang5.jpg";
 import logo from "../../assets/logo.png";
 import {
     ArrowRight,
-    BusFront,
-    CalendarDays,
+    ArrowUp,
     Check,
-    Globe2,
+    Globe,
     Mail,
     MapPin,
-    Menu,
     Phone,
-    Sparkles,
-    Users,
-    X,
     Zap,
+    Bus,
 } from 'lucide-react';
+import { useLanguage } from "@/context/LanguageContext"
 
 const hotline = '[HOTLINE]'
 
-const NAVITEMS = [
-    ['Trang chủ', '#hero-section'],
-    ['Về chúng tôi', '#about'],
-    ['Dịch vụ', '#service'],
-    ['Đội xe', '#fleet'],
-    ['Tuyến đường', '#route'],
-    ['Liên hệ', '#contact'],
-]
+export default function HomePage() {
+    const { lang, toggleLang, t } = useLanguage();
+    const [isSending, setIsSending] = useState(false);
+    const [showScrollTop, setShowScrollTop] = useState(false);
+    useEffect(() => {
+        const handleScroll = () => {
+            setShowScrollTop(window.scrollY > 300);
+        }
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+    const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    const NAVITEMS = [
+        [t.nav.home, '#hero-section'],
+        [t.nav.about, '#about'],
+        [t.nav.service, '#service'],
+        [t.nav.fleet, '#fleet'],
+        [t.nav.route, '#route'],
+        [t.nav.contact, '#contact'],
+    ];
 
-const MEMORIES = [
-    { id: 1, image: mem1, location: "Hà Giang" },
-    { id: 2, image: mem2, location: "Nha Trang" },
-    { id: 3, image: mem3, location: "Lào Cai" },
-    { id: 4, image: mem4, location: "Cà Mau" },
-    { id: 5, image: mem5, location: "Phú Yên" },
-    { id: 6, image: mem6, location: "Hà Nội" },
-]
+    const MEMORIES = [
+        { id: 1, image: mem1, location: t.memory.locations.haGiang },
+        { id: 2, image: mem2, location: t.memory.locations.nhaTrang },
+        { id: 3, image: mem3, location: t.memory.locations.laoCai },
+        { id: 4, image: mem4, location: t.memory.locations.caMau },
+        { id: 5, image: mem5, location: t.memory.locations.phuYen },
+        { id: 6, image: mem6, location: t.memory.locations.haNoi },
+    ];
 
-const HomePage = () => {
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setIsSending(true);
+
+        try {
+            const formData = new FormData(e.currentTarget);
+
+            const res = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData,
+            });
+            const data = await res.json();
+            if (data.success) {
+                e.currentTarget.reset();
+            }
+        } finally {
+            setIsSending(false);
+        }
+    };
+
     return (
         <div>
             <div className="hero-section" id="hero-section">
-                <div className="navbar">
-                    <a className="text-link" href="#hero-section">Trang chủ</a>
-                    <a className="text-link" href="#about">Về chúng tôi</a>
-                    <a className="text-link" href="#service">Dịch vụ</a>
-                    <a className="text-link" href="#fleet">Đội xe</a>
-                    <a className="text-link" href="#route">Tuyến đường</a>
-                    <a className="text-link" href="#contact">Liên hệ</a>
-                    <span>VI/EN</span>
+                <nav className="navbar">
+                    <a className="text-link" href="#hero-section">{t.nav.home}</a>
+                    <a className="text-link" href="#about">{t.nav.about}</a>
+                    <a className="text-link" href="#service">{t.nav.service}</a>
+                    <a className="text-link" href="#fleet">{t.nav.fleet}</a>
+                    <a className="text-link" href="#route">{t.nav.route}</a>
+                    <a className="text-link" href="#contact">{t.nav.contact}</a>
+
+                    {/* VI / EN Switcher */}
+                    <div className="lang-switch">
+                        <Globe size={16} />
+                        <button
+                            onClick={() => toggleLang("vi")}
+                            className="vi-lang"
+                            style={{ color: lang === "vi" ? "#990000" : "inherit" }}>VI</button>
+                        <span style={{ fontSize: 15 }}>/</span>
+                        <button
+                            onClick={() => toggleLang("en")}
+                            className="en-lang"
+                            style={{ color: lang === "en" ? "#990000" : "inherit" }}>EN</button>
+                    </div>
                     <span>Hotline</span>
-                </div>
+                </nav>
                 <img src={logo.src} alt="" className="hero-logo" />
                 <img src={heroImg.src} alt="" className="hero-img" />
                 <div className="hero-content">
-                    <h1>CÔNG TY TNHH VẬN TẢI VÀ DU LỊCH THUÝ HẰNG</h1>
-                    <h2>Your Trip Our Mission</h2>
-                    <p>Dịch vụ vận tải hành khách và cho thuê xe du lịch có tài xế.
-                        Đưa đón linh hoạt, phục vụ mọi hành trình trên toàn quốc.</p>
+                    <h1>{t.hero.companyName}</h1>
+                    <h2>{t.hero.slogan}</h2>
+                    <p>{t.hero.description}</p>
                     <div className="hero-buttons">
                         <button className="call-action">
-                            <span>Gọi ngay</span>
+                            <span>{t.hero.callNow}</span>
                             <Phone size={16} />
                         </button>
                         <button className="explore-action">
-                            <span>Khám phá dịch vụ</span>
+                            <span>{t.hero.exploreServices}</span>
                             <ArrowRight size={16} />
                         </button>
                     </div>
@@ -93,127 +137,122 @@ const HomePage = () => {
                     </div>
                 </div>
                 <div className="about-content">
-                    <p className="about-line1">Về Thúy Hằng</p>
+                    <p className="about-line1">{t.about.eyebrow}</p>
                     <h2 className="about-line2">
-                        Mỗi hành trình,
+                        {t.about.titleLine1}
                         <br />
-                        <em>một sự an tâm.</em>
+                        <em>{t.about.titleLine2}</em>
                     </h2>
-                    <p className="about-line3">Thúy Hằng cung cấp dịch vụ vận tải hành khách và cho thuê xe du lịch có tài xế, phục vụ nhu cầu di chuyển đa dạng tại Việt Nam.</p>
-                    <p className="about-line4">Từ chuyến đi cá nhân đến đoàn thể, bạn chủ động điểm đến và thời gian. Chúng tôi chăm chút từng chặng đường bằng sự an toàn, đúng giờ và tận tâm.</p>
-                    <a className="text-link" href="#contact">Tìm hiểu thêm <ArrowRight size={20} /></a>
+                    <p className="about-line3">{t.about.paragraph1}</p>
+                    <p className="about-line4">{t.about.paragraph2}</p>
+                    <a className="text-link" href="#contact">{t.about.learnMore} <ArrowRight size={20} /></a>
                 </div>
             </div>
 
             <div className="service" id="service">
                 <div className="service-content">
-                    <h1>DỊCH VỤ CỦA CHÚNG TÔI</h1>
-                    <h2>Đi cùng bạn, theo cách bạn muốn.</h2>
-                    <p>Linh hoạt điểm đến. Chủ động lịch trình. Một người bạn đồng hành đáng tin cậy cho mọi nhu cầu di chuyển.</p>
+                    <h1>{t.service.eyebrow}</h1>
+                    <h2>{t.service.title}</h2>
+                    <p>{t.service.description}</p>
                 </div>
                 <div className="service-type">
                     <div className="service1">
                         <img src={service1Img.src} alt="" className="" />
-                        <h2 className="">Du lịch & tham quan</h2>
-                        <p className="">Đồng hành cùng gia đình, nhóm bạn và đoàn thể trên mọi hành trình khám phá Việt Nam.</p>
-                        <a className="text-link" href="#contact">LIÊN HỆ TƯ VẤN <ArrowRight size={16} /></a>
+                        <h2 className="">{t.service.items.tourism.title}</h2>
+                        <p className="">{t.service.items.tourism.description}</p>
+                        <a className="text-link" href="#contact">{t.service.cta} <ArrowRight size={16} /></a>
                     </div>
                     <div className="service2">
                         <img src={service2Img.src} alt="" className="" />
-                        <h2 className="">Đưa đón sân bay & liên tỉnh</h2>
-                        <p className="">Đón trả đúng giờ, di chuyển linh hoạt giữa sân bay, thành phố và các tỉnh thành.</p>
-                        <a className="text-link" href="#contact">LIÊN HỆ TƯ VẤN <ArrowRight size={16} /></a>
+                        <h2 className="">{t.service.items.airport.title}</h2>
+                        <p className="">{t.service.items.airport.description}</p>
+                        <a className="text-link" href="#contact">{t.service.cta} <ArrowRight size={16} /></a>
                     </div>
                     <div className="service3">
                         <img src={service3Img.src} alt="" className="" />
-                        <h2 className="">Đưa đón nhân viên & học sinh</h2>
-                        <p className="">Giải pháp vận chuyển ổn định, an toàn và phù hợp cho nhu cầu đưa đón hằng ngày.</p>
-                        <a className="text-link" href="#contact">LIÊN HỆ TƯ VẤN <ArrowRight size={16} /></a>
+                        <h2 className="">{t.service.items.shuttle.title}</h2>
+                        <p className="">{t.service.items.shuttle.description}</p>
+                        <a className="text-link" href="#contact">{t.service.cta} <ArrowRight size={16} /></a>
                     </div>
                     <div className="service4">
                         <img src={service4Img.src} alt="" className="" />
-                        <h2 className="">Cưới hỏi, công tác & khác</h2>
-                        <p className="">Phục vụ các chuyến đi riêng, sự kiện, đám cưới và nhu cầu di chuyển theo lịch trình của bạn.</p>
-                        <a className="text-link" href="#contact">LIÊN HỆ TƯ VẤN <ArrowRight size={16} /></a>
+                        <h2 className="">{t.service.items.events.title}</h2>
+                        <p className="">{t.service.items.events.description}</p>
+                        <a className="text-link" href="#contact">{t.service.cta} <ArrowRight size={16} /></a>
                     </div>
                 </div>
             </div>
 
             <div className="fleet" id="fleet">
                 <div className="fleet-content">
-                    <h1>ĐỘI XE</h1>
-                    <h2>Chọn đúng xe cho hành trình của bạn.</h2>
-                    <p>Đội xe đa dạng từ 4 đến 45 chỗ, được vệ sinh và bảo dưỡng định kỳ. Liên hệ để chúng tôi gợi ý lựa chọn phù hợp.</p>
+                    <h1>{t.fleet.eyebrow}</h1>
+                    <h2>{t.fleet.title}</h2>
+                    <p>{t.fleet.description}</p>
                 </div>
                 <div className="fleet-image">
                     <div className="type1">
                         <img src={service2Img.src} alt="" className="" />
-                        <p>16 chỗ</p>
+                        <p>{t.fleet.seats.seat16}</p>
                     </div>
                     <div className="type2">
                         <img src={service1Img.src} alt="" className="" />
-                        <p>29 chỗ</p>
+                        <p>{t.fleet.seats.seat29}</p>
                     </div>
                     <div className="stype3">
                         <img src={service3Img.src} alt="" className="" />
-                        <p>34 chỗ</p>
+                        <p>{t.fleet.seats.seat34}</p>
                     </div>
                     <div className="type4">
                         <img src={service4Img.src} alt="" className="" />
-                        <p>45 chỗ</p>
+                        <p>{t.fleet.seats.seat45}</p>
                     </div>
                 </div>
             </div>
             <div className="route" id="route">
                 <img src={routeImg.src} alt="" />
                 <div className="route-content">
-                    <h1 className="eyebrow">Tuyến đường</h1>
-                    <h2>Từ thành phố,
+                    <h1 className="eyebrow">{t.route.eyebrow}</h1>
+                    <h2>{t.route.titleLine1}
                         <br />
-                        <em>đi muôn nơi.</em>
+                        <em>{t.route.titleLine2}</em>
                     </h2>
-                    <p>Khởi hành từ TP. Hồ Chí Minh và Đồng Nai, Thúy Hằng phục vụ các điểm đến trên toàn quốc theo lịch trình của bạn.</p>
+                    <p>{t.route.description}</p>
                     <div className="route-list">
                         <div>
                             <MapPin size={19} />
-                            <span><small>Khởi hành</small>TP. Hồ Chí Minh · Đồng Nai</span>
+                            <span><small>{t.route.departureLabel}</small>{t.route.departureValue}</span>
                         </div>
                         <div>
                             <Zap size={19} />
-                            <span><small>Điểm đến</small>Các tỉnh thành Việt Nam</span>
+                            <span><small>{t.route.destinationLabel}</small>{t.route.destinationValue}</span>
                         </div>
                     </div>
                     <button className="call-action">
-                        <span>Liên hệ báo giá</span>
+                        <span>{t.route.quoteBtn}</span>
                         <Phone size={16} />
                     </button>
-                    <p className="route-note">Giá thay đổi theo loại xe, ngày đi, cuối tuần, lễ tết và chi tiết chuyến đi.</p>
+                    <p className="route-note">{t.route.note}</p>
                 </div>
             </div>
             <div className="whyUs" id="whyUs">
                 <img src={aboutImg.src} alt="" />
                 <div className="whyUs-content">
-                    <h1>VÌ SAO CHỌN THUÝ HẰNG</h1>
-                    <h2>Điều tạo nên,</h2>
-                    <h3>một chuyến đi tốt.</h3>
+                    <h1>{t.whyUs.eyebrow}</h1>
+                    <h2>{t.whyUs.titleLine1}</h2>
+                    <h3>{t.whyUs.titleLine2}</h3>
                     <div className="benefits">
-                        {[['Kinh nghiệm từ năm 2006', 'Vững vàng qua từng cung đường.'],
-                        ['Xe sạch sẽ, bảo dưỡng định kỳ', 'Thoải mái trong từng khoảnh khắc.'],
-                        ['Đón khách đúng giờ', 'Tôn trọng thời gian của bạn.'],
-                        ['Giá cả hợp lý, minh bạch', 'Tư vấn rõ ràng trước mỗi chuyến đi.'],
-                        ['Hỗ trợ khách hàng 24/7', 'Luôn sẵn sàng khi bạn cần.']]
-                            .map(([title, text]) =>
-                                <div className="benefit" key={title}>
-                                    <span className="check-badge"><Check size={20} /></span>
-                                    <div><strong>{title}</strong><p>{text}</p></div>
-                                </div>)}
+                        {t.whyUs.benefits.map(({ title, text }) =>
+                            <div className="benefit" key={title}>
+                                <span className="check-badge"><Check size={20} /></span>
+                                <div><strong>{title}</strong><p>{text}</p></div>
+                            </div>)}
                     </div>
                 </div>
             </div>
             <div className="memory" id="memory">
                 <div className="memory-title">
-                    <h1>Hình ảnh thực tế</h1>
-                    <h2>Những chuyến đi đáng nhớ.</h2>
+                    <h1>{t.memory.eyebrow}</h1>
+                    <h2>{t.memory.title}</h2>
                 </div>
                 <div className="memory-image">
                     {MEMORIES.map(({ id, image, location }) => (
@@ -226,33 +265,33 @@ const HomePage = () => {
             </div>
             <div className="contact" id="contact">
                 <div className="contact-content">
-                    <h1>Liên hệ với chúng tôi</h1>
+                    <h1>{t.contact.eyebrow}</h1>
                     <h2>
-                        Sẵn sàng cho <br />
-                        <span>hành trình tiếp theo?</span>
+                        {t.contact.titleLine1} <br />
+                        <span>{t.contact.titleLine2}</span>
                     </h2>
-                    <p>Hãy chia sẻ nhu cầu di chuyển của bạn. <br /> Du lịch Thuý Hằng sẽ tư vấn phương án phù hợp.</p>
+                    <p>{t.contact.descriptionLine1} <br /> {t.contact.descriptionLine2}</p>
                 </div>
                 <div className="contact-form">
-                    <h3>Gửi yêu cầu tư vấn</h3>
-                    <form action="https://api.web3forms.com/submit" method="POST">
+                    <h3>{t.contact.formTitle}</h3>
+                    <form onSubmit={handleSubmit}>
                         <input type="hidden" name="access_key" value="1bdee418-d71e-43a6-af68-3ef8437ee135" />
                         <div className="form-group">
-                            <label htmlFor="username">HỌ VÀ TÊN</label>
-                            <input type="text" id="username" name="username" placeholder="Tên của bạn" />
+                            <label htmlFor="username">{t.contact.nameLabel}</label>
+                            <input type="text" id="username" name="username" placeholder={t.contact.namePlaceholder} />
                         </div>
                         <div className="form-group">
-                            <label htmlFor="phone">SỐ ĐIỆN THOẠI</label>
-                            <input type="tel" id="phone" name="phone" placeholder="Số điện thoại" required />
+                            <label htmlFor="phone">{t.contact.phoneLabel}</label>
+                            <input type="tel" id="phone" name="phone" placeholder={t.contact.phonePlaceholder} required />
                         </div>
                         <div className="form-group">
-                            <label htmlFor="message">NỘI DUNG CẦN TƯ VẤN</label>
+                            <label htmlFor="message">{t.contact.messageLabel}</label>
                             <textarea id="message" name="message" rows={3}
-                                placeholder="Bạn đang cần hỗ trợ cho chuyến đi nào?" />
+                                placeholder={t.contact.messagePlaceholder} />
                         </div>
 
-                        <button type="submit" className="submit">
-                            <span>Gửi yêu cầu</span>
+                        <button type="submit" className="submit" disabled={isSending}>
+                            <span>{t.contact.submitBtn}</span>
                             <ArrowRight size={18} />
                         </button>
                     </form>
@@ -261,15 +300,15 @@ const HomePage = () => {
             <footer className="footer">
                 <div className="footer-main">
                     <div className="footer-brand">
-                        <p>CÔNG TY TNHH VẬN TẢI VÀ DU LỊCH THÚY HẰNG</p>
-                        <span>Your Trip – Our Mission</span>
+                        <p>{t.footer.companyName}</p>
+                        <span>{t.footer.slogan}</span>
                     </div>
                     <div>
-                        <p className="footer-label">Khám phá</p>
+                        <p className="footer-label">{t.footer.exploreLabel}</p>
                         {NAVITEMS.slice(0, 5).map(([label, href]) => <a href={href} key={href}>{label}</a>)}
                     </div>
                     <div>
-                        <p className="footer-label">Kết nối</p>
+                        <p className="footer-label">{t.footer.connectLabel}</p>
                         <a href={`tel:${+84913779549}`}><Phone size={15} /> 0913 779549</a>
                         <a href="mailto:nganhelen2@gmail.com"><Mail size={15} /> thuyhangtravel@gmail.com</a>
                         <a
@@ -277,18 +316,36 @@ const HomePage = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                         ><MapPin size={15} />
-                            1360 khu phố Trần Cao Vân, Dầu Giây, Đồng Nai, Việt Nam
+                            {t.footer.address}
                         </a>
                     </div>
                 </div>
                 <div className="footer-bottom">
-                    <span>© 2024 Thúy Hằng Travel Service. All rights reserved.</span>
-                    <span>Mã số thuế: [MÃ SỐ THUẾ]</span>
-                    <a href="#hero-section">Về đầu trang ↑</a>
+                    <span>{t.footer.copyright}</span>
+                    <span>{t.footer.taxId}</span>
+                    <a href="#hero-section">{t.footer.backToTop}</a>
                 </div>
             </footer>
-            <button id="scroll-top-button" className="scroll-top">TOP</button>
+            {showScrollTop && (
+                <button
+                    id="scroll-top-button"
+                    className="scroll-top"
+                    onClick={scrollToTop}
+                    aria-label="Scroll to top"
+                ><ArrowUp size={30} /></button>
+            )}
+            {isSending && (
+                <div className="sending-overlay" role="status" aria-live="polite">
+                    <div className="sending-stage">
+                        <div className="driving-bus">
+                            <Bus size={50} />
+                        </div>
+                        <p className="sending-text">
+                            Sending<span className="dots"><span>.</span><span>.</span><span>.</span></span>
+                        </p>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };
-export default HomePage;

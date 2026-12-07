@@ -43,6 +43,13 @@ p {
     color: #990000;
 }
 
+.navbar button {
+    font-size: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
 .hero-logo {
     position: absolute;
     width: 7vw;
@@ -647,10 +654,99 @@ p {
 
 /* SCROLL UP */
 .scroll-top {
-    background-color: #006700;
+    position: fixed;
+    border: none;
+    bottom: 5%;
+    right: 5%;
+    z-index: 20;
+    background-color: #aaabbb;
+    padding: 10px 19px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
     color: #dfe7df;
-    transition: opacity 0.3s;
-    transform: 0.3s;
     opacity: 1;
-    transform: translateY(0px);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.scroll-top:hover {
+    background-color: #006700;
+    transform: translateY(-2px);
+}
+
+/* SENDING MAILS */
+.sending-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.sending-stage {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+.driving-bus {
+    display: inline-block;
+    color: #006700;
+    animation: drive-across 1.8s linear infinite;
+}
+
+@keyframes drive-across {
+    0% {
+        transform: translateX(-220px);
+    }
+
+    100% {
+        transform: translateX(220px);
+    }
+}
+
+.sending-text {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #111;
+}
+
+.dots span {
+    opacity: 0;
+    animation: dot-blink 1.2s linear infinite;
+}
+
+.dots span:nth-child(2) {
+    animation-delay: 0.2s;
+    /* 0.2 seconds after the first dot. */
+}
+
+.dots span:nth-child(3) {
+    animation-delay: 0.4s;
+    /* 0.4 seconds after the first dot. */
+}
+
+@keyframes dot-blink {
+
+    0%,
+    20% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
 }
