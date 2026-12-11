@@ -237,7 +237,7 @@ export const translations = {
             connectLabel: "Connect",
             address: "1360 Tran Cao Van Quarter, Dau Giay, Dong Nai, Vietnam",
             copyright: "© 2024 Thuy Hang Travel Service. All rights reserved.",
-            taxId: "Tax ID: [TAX ID]",
+            taxId: "Tax ID: 3604073408",
             backToTop: "Back to top ↑",
         },
     },

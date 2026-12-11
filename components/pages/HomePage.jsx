@@ -298,11 +298,11 @@ export default function HomePage() {
                 </div>
             </div>
             <footer className="footer">
+                <div className="footer-brand">
+                    <p>{t.footer.companyName}</p>
+                    <span>{t.footer.slogan}</span>
+                </div>
                 <div className="footer-main">
-                    <div className="footer-brand">
-                        <p>{t.footer.companyName}</p>
-                        <span>{t.footer.slogan}</span>
-                    </div>
                     <div>
                         <p className="footer-label">{t.footer.exploreLabel}</p>
                         {NAVITEMS.slice(0, 5).map(([label, href]) => <a href={href} key={href}>{label}</a>)}
