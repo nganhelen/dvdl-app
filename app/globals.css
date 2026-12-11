@@ -60,8 +60,24 @@ span {
 }
 
 .navbar a,
-.navbar button {
+.navbar button,
+.navbar span,
+.lang-switch {
     white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.navbar span {
+    font-size: inherit;
+}
+
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.lang-switch svg {
     flex-shrink: 0;
 }
 
@@ -276,13 +292,12 @@ span {
 .service-type {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    justify-items: center;
+    grid-auto-rows: 1fr;
+    justify-items: stretch;
     align-items: stretch;
     justify-content: stretch;
     gap: 20px;
-    height: auto;
-    padding: 20px 20px;
-    padding-bottom: 80px;
+    padding: 20px 20px 80px;
 }
 
 .service-type a {
@@ -293,6 +308,8 @@ span {
     text-decoration: none;
     align-items: center;
     margin: auto 20px;
+    margin-inline: 20px;
+    padding-top: 16px;
 }
 
 .service-type h2 {
@@ -302,8 +319,16 @@ span {
 
 .service-type p {
     display: flex;
-    margin: auto 20px;
+    margin: 0 20px 16px;
     color: grey;
+}
+
+.service-type img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
 }
 
 .service1,
@@ -313,7 +338,7 @@ span {
     display: flex;
     flex-direction: column;
     background-color: white;
-    align-items: left;
+    align-items: stretch;
     padding-bottom: 30px;
 }
 
@@ -537,7 +562,7 @@ span {
     display: flex;
     justify-content: center;
     flex-direction: row;
-    font-size: clamp(0.875rem, 0.3vw + 0.8rem, 1.125rem);
+    font-size: clamp(0.875rem, 0.3vw + 1rem, 1.5rem);
 }
 
 /* Contact */
@@ -668,6 +693,10 @@ span {
 
 .footer-bottom span {
     font-size: clamp(0.8125rem, 0.2vw + 0.75rem, 1rem);
+}
+
+.footer p {
+    padding: 0;
 }
 
 /* SCROLL UP */
@@ -914,8 +943,8 @@ span {
     .hero-logo {
         width: 48px;
         min-width: 48px;
-        left: 16px;
-        top: 14px;
+        left: 14px;
+        top: 40px;
         z-index: 15;
     }
 
@@ -931,6 +960,10 @@ span {
         font-size: 0.9375rem;
     }
 
+    .navbar::-webkit-scrollbar {
+        display: none;
+    }
+
     .navbar a {
         min-height: 44px;
         display: inline-flex;
@@ -940,7 +973,7 @@ span {
 
     .navbar button {
         font-size: 0.9375rem;
-        padding: 0;
+        padding: 0 4px;
     }
 
     .footer-bottom span {
@@ -954,6 +987,40 @@ span {
 
 /* 2. Tablet: 768px - 1023px */
 @media (min-width: 768px) and (max-width: 1023px) {
+    .hero-logo {
+        width: 56px;
+        min-width: 52px;
+        margin-top: 30px;
+        left: 20px;
+        top: 20px;
+        z-index: 15;
+    }
+
+    .navbar {
+        top: 24px;
+        margin-top: 30px;
+        padding: 0 20px 0 84px;
+        gap: 14px;
+        font-size: 1.15rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .navbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .navbar button {
+        font-size: 0.875rem;
+        padding: 0 4px;
+    }
+
     p {
         font-size: 1.2rem;
     }
@@ -1031,9 +1098,20 @@ span {
     }
 }
 
+@media (min-width: 820px) and (max-width: 1023px) {
+    .navbar {
+        font-size: 1.3rem;
+    }
+}
+
 /* 3. Large Desktop: >= 1440px */
 @media (min-width: 1440px) {
     p {
         font-size: 1.625rem;
+    }
+
+    .navbar {
+        margin-top: 40px;
+        font-size: 1.75rem;
     }
 }

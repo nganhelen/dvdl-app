@@ -312,7 +312,7 @@ export default function HomePage() {
                         <a href={`tel:${+84913779549}`}><Phone size={15} /> 0913 779549</a>
                         <a href="mailto:nganhelen2@gmail.com"><Mail size={15} /> thuyhangtravel@gmail.com</a>
                         <a
-                            href="https://maps.app.goo.gl/YOUR_SHORT_LINK"
+                            href="https://maps.app.goo.gl/1ag2zbNWnXMj4SPB7"
                             target="_blank"
                             rel="noopener noreferrer"
                         ><MapPin size={15} />
