@@ -1,0 +1,98 @@
+.whyUs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    /* gap: 8vw; 
+    align-items: center; */
+}
+
+.whyUs img {
+    max-width: 90%;
+    max-height: 80%;
+    align-self: center;
+    justify-self: center;
+}
+
+.whyUsContent h1 {
+    padding-top: 20px;
+    margin-left: 20px;
+    color: #990000;
+}
+
+.whyUsContent h2 {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    color: black;
+}
+
+.whyUsContent h3 {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    color: #d42a53;
+}
+
+.benefits {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: left;
+    padding: 30px 50px;
+}
+
+.benefit {
+    display: flex;
+    gap: 17px;
+    padding: 10px;
+    border-bottom: 1px solid #e0e4df;
+}
+
+.checkBadge {
+    display: inline-flex;
+    height: 100%;
+    color: #ffffff;
+    background-color: #006700;
+    border-radius: 10px;
+}
+
+@media (max-width: 1023px) {
+    .whyUs {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits {
+        padding: 10px 20px;
+    }
+
+    .benefit p {
+        padding: 0;
+    }
+
+    .whyUs>* {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .whyUs img {
+        height: auto;
+        max-height: 360px;
+    }
+
+    .benefits {
+        padding: 10px 20px;
+    }
+
+    .benefit p {
+        padding: 0;
+    }
+
+    .whyUs {
+        grid-template-columns: 1fr;
+    }
+
+    .whyUs>* {
+        min-width: 0;
+    }
+}

@@ -1,0 +1,114 @@
+.about {
+    position: relative;
+    color: black;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.aboutImage {
+    position: relative;
+    display: flex;
+    place-items: center;
+    place-content: center;
+}
+
+.aboutImage img {
+    max-width: 90%;
+    max-height: 80%;
+}
+
+.sinceTag {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    right: 20px;
+    bottom: 40px;
+    background-color: #006700;
+    padding: 25px;
+    font-size: clamp(1.5rem, 1.8vw + 1rem, 2.5rem);
+    color: white;
+    text-align: center;
+    align-content: center;
+}
+
+.since {
+    font-size: clamp(0.75rem, 0.25vw + 0.6875rem, 1.25rem);
+}
+
+.aboutContent {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    place-self: center;
+    place-items: center;
+    padding: 40px;
+}
+
+.aboutLine1 {
+    color: #68716c;
+    font-size: clamp(1rem, 0.4vw + 0.75rem, 1.45rem);
+    justify-self: left;
+}
+
+.aboutLine2 {
+    text-align: left;
+}
+
+.aboutLine2 em {
+    color: #d42a53;
+    font-size: clamp(1.5rem, 2vw + 1rem, 2.8125rem);
+    justify-self: left;
+}
+
+.aboutLine3,
+.aboutLine4 {
+    color: #68716c;
+}
+
+.about a {
+    text-decoration: none;
+    color: #990000;
+}
+
+.textLink {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.textLink:hover {
+    color: #B80000;
+    transform: translate(-5px, -7px);
+}
+
+@media (max-width: 1023px) {
+    .sinceTag {
+        padding: 10px;
+        font-size: 20px;
+        right: 0px;
+        bottom: 100px;
+        width: 90px;
+        height: 90px;
+    }
+}
+
+@media (max-width: 767px) {
+    .sinceTag {
+        padding: 10px;
+        font-size: 20px;
+        bottom: 30px;
+        width: 80px;
+        height: 80px;
+    }
+
+    .aboutContent {
+        padding: 20px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .about>* {
+        min-width: 0;
+    }
+}

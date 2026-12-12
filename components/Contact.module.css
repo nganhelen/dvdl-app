@@ -1,0 +1,111 @@
+.contact {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 80px 80px;
+    gap: 80px;
+}
+
+.contactContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: center;
+    padding-left: 30px;
+}
+
+.contactContent h1 {
+    color: #990000;
+}
+
+.contactContent p {
+    color: grey;
+}
+
+.contactForm {
+    background-color: rgb(244, 246, 242);
+    display: flex;
+    /* text-align: center; */
+    flex-direction: column;
+    padding: 50px 40px;
+    gap: 28px;
+}
+
+.contactForm h3 {
+    text-align: center;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    gap: 8px;
+}
+
+.contactForm button {
+    background-color: #990000;
+    color: white;
+    display: flex;
+    flex-direction: row;
+    cursor: pointer;
+    justify-self: center;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(0.9375rem, 0.4vw + 0.82rem, 1.25rem);
+    border: none;
+    padding: 10px 10px;
+    width: fit-content;
+}
+
+.contactForm input,
+.contactForm textarea {
+    width: 100%;
+    background: transparent;
+    outline: none;
+    border: none;
+    font-size: clamp(0.9375rem, 0.4vw + 0.82rem, 1.25rem);
+    border-bottom: 1px solid #cbd0c8;
+    color: #1c1e1d;
+}
+
+.contactForm input::placeholder,
+.contactForm textarea::placeholder {
+    color: #8c928d;
+    font-size: clamp(0.8125rem, 0.2vw + 0.75rem, 0.9375rem);
+}
+
+@media (max-width: 1023px) {
+    .contact {
+        padding: 30px;
+        gap: 10px;
+    }
+
+    .contactForm {
+        padding: 20px 10px;
+        gap: 0;
+    }
+
+    .contactContent {
+        padding: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .contact {
+        padding: 30px;
+        gap: 10px;
+    }
+
+    .contactForm {
+        padding: 20px 10px;
+        gap: 0;
+    }
+
+    .contactContent {
+        padding: 0;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+    }
+}

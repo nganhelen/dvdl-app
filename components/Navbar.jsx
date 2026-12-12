@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Globe, Menu, Phone, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import logo from "../assets/logo.png";
+import styles from "./Navbar.module.css";
 
 export default function Navbar({ isScrolled = false }) {
   const { lang, toggleLang, t } = useLanguage();
@@ -10,12 +11,12 @@ export default function Navbar({ isScrolled = false }) {
   const headerRef = useRef(null);
 
   const navItems = [
-    { label: t.nav.home, href: "#hero-section" },
-    { label: t.nav.about, href: "#about" },
-    { label: t.nav.service, href: "#service" },
-    { label: t.nav.fleet, href: "#fleet" },
-    { label: t.nav.route, href: "#route" },
-    { label: t.nav.contact, href: "#contact" },
+    { id: "home", label: t.nav.home, href: "#hero-section" },
+    { id: "about", label: t.nav.about, href: "#about" },
+    { id: "service", label: t.nav.service, href: "#service" },
+    { id: "fleet", label: t.nav.fleet, href: "#fleet" },
+    { id: "route", label: t.nav.route, href: "#route" },
+    { id: "contact", label: t.nav.contact, href: "#contact" },
   ];
 
   useEffect(() => {
@@ -53,87 +54,27 @@ export default function Navbar({ isScrolled = false }) {
   };
 
   return (
-    <header ref={headerRef} className="site-header">
-      <nav
-        className={`site-nav ${isScrolled ? "is-scrolled" : ""} ${isMenuOpen ? "is-menu-open" : ""}`}
-        aria-label="Main navigation"
-      >
-        <a
-          href="#hero-section"
-          className="nav-logo-link"
-          aria-label={t.nav.home}
-          onClick={handleLinkClick}
-        >
-          <img src={logo.src} alt="Thúy Hằng Travel" className="nav-logo" />
-        </a>
-
-        <div className="nav-links">
-          {navItems.map(({ label, href }) => (
-            <a className="text-link" href={href} key={href}>
-              {label}
-            </a>
-          ))}
+    <nav ref={headerRef} className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""}`}>
+      {navItems.map((item) => (
+        <div key={item.id}>
+          <a href={item.href} onClick={handleLinkClick}>{item.label}</a>
         </div>
-
-        <div className="nav-actions">
-          <div className="lang-switch" role="group" aria-label="Language switcher">
-            <Globe size={15} aria-hidden="true" />
-            <button
-              type="button"
-              onClick={() => toggleLang("vi")}
-              className={`vi-lang ${lang === "vi" ? "is-active" : ""}`}
-              aria-pressed={lang === "vi"}
-            >
-              VI
-            </button>
-            <span className="lang-divider" aria-hidden="true">/</span>
-            <button
-              type="button"
-              onClick={() => toggleLang("en")}
-              className={`en-lang ${lang === "en" ? "is-active" : ""}`}
-              aria-pressed={lang === "en"}
-            >
-              EN
-            </button>
-          </div>
-
-          <a className="text-link nav-hotline" href="#contact" onClick={handleLinkClick}>
-            <Phone size={13} aria-hidden="true" />
-            <span>Hotline</span>
-          </a>
-
-          <button
-            type="button"
-            className="nav-menu-toggle"
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-nav-dropdown"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setIsMenuOpen((prev) => !prev)}
-          >
-            {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
-        </div>
-      </nav>
-
-      <div
-        id="mobile-nav-dropdown"
-        className={`nav-mobile-dropdown ${isMenuOpen ? "is-open" : ""} ${isScrolled ? "is-scrolled" : ""}`}
-        aria-hidden={!isMenuOpen}
-      >
-        <div className="nav-mobile-links">
-          {navItems.map(({ label, href }) => (
-            <a
-              className="nav-mobile-link"
-              href={href}
-              key={href}
-              tabIndex={isMenuOpen ? 0 : -1}
-              onClick={handleLinkClick}
-            >
-              {label}
-            </a>
-          ))}
-        </div>
+      ))}
+      <div className={styles.langSwitch}>
+        <Globe size={16} />
+        <button
+          type="button"
+          onClick={() => toggleLang("vi")}
+          className="vi-lang"
+          style={{ color: lang === "vi" ? "#990000" : "inherit" }}>VI</button>
+        <span style={{ fontSize: 15 }}>/</span>
+        <button
+          type="button"
+          onClick={() => toggleLang("en")}
+          className="en-lang"
+          style={{ color: lang === "en" ? "#990000" : "inherit" }}>EN</button>
       </div>
-    </header>
+      <span>Hotline</span>
+    </nav>
   );
 }

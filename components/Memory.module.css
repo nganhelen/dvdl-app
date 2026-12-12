@@ -1,0 +1,74 @@
+.memoryTitle h2 {
+    display: flex;
+    margin-left: 20px;
+    color: black;
+    justify-content: center;
+}
+
+.memoryTitle h1 {
+    padding-top: 20px;
+    margin-left: 20px;
+    color: #990000;
+}
+
+.memoryImage {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0 80px 80px;
+}
+
+.memoryImage>* {
+    min-width: 0;
+}
+
+.memoryImage img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    padding: 12px;
+    justify-self: center;
+}
+
+.memoryImage figcaption {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    font-size: clamp(0.875rem, 0.3vw + 1rem, 1.5rem);
+}
+
+@media (max-width: 1023px) {
+    .memoryImage {
+        padding: 0 16px 32px;
+    }
+
+    .memoryImage img {
+        padding: 4px;
+    }
+
+    .memoryImage figcaption {
+        font-size: 0.9375rem;
+    }
+
+    .galleryItem {
+        margin: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .memoryImage {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 16px 32px;
+    }
+
+    .memoryImage img {
+        padding: 4px;
+    }
+
+    .memoryImage figcaption {
+        font-size: 0.9375rem;
+    }
+
+    .galleryItem {
+        margin: 0;
+    }
+}

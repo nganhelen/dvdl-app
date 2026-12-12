@@ -1,0 +1,141 @@
+.route {
+    background-color: rgb(244, 246, 242);
+    display: grid;
+    padding: 0;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: stretch;
+    font-size: clamp(1rem, 0.8vw + 0.8rem, 1.875rem);
+}
+
+.route img {
+    object-fit: cover;
+    object-position: left;
+}
+
+.routeContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    padding: 80px 100px;
+}
+
+.routeContent .eyebrow {
+    line-height: 2;
+    font-size: clamp(0.75rem, 0.4vw + 0.65rem, 1.25rem);
+    text-transform: uppercase;
+    color: #68716c;
+}
+
+.routeContent em {
+    color: #990000;
+    font-size: clamp(1.5rem, 1.8vw + 1rem, 2.5rem);
+}
+
+.routeContent button {
+    background-color: #990000;
+    border-radius: 8px;
+    font-size: clamp(0.9375rem, 0.4vw + 0.82rem, 1.25rem);
+    padding: 10px 10px;
+    margin: 10px auto;
+    gap: 10px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-self: center;
+    color: white;
+    width: fit-content;
+}
+
+.routeContent .routeNote {
+    font-size: clamp(0.75rem, 0.2vw + 0.7rem, 0.9375rem);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 20px;
+    color: #89928c;
+}
+
+.routeContent a {
+    text-decoration: none;
+}
+
+.routeList {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    border-bottom: 1px solid #68716c;
+    border-top: 1px solid #68716c;
+    margin: 10px 20px;
+}
+
+.routeList>div {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #cbd2cc;
+    color: #006700;
+}
+
+.routeList span {
+    color: #202423;
+    font-size: clamp(0.9375rem, 0.35vw + 2.5rem, 1.5rem);
+    padding: 10px;
+    line-height: 1.4;
+}
+
+.routeList small {
+    display: block;
+    color: #7c8580;
+    font-size: clamp(0.75rem, 0.15vw + 0.7rem, 0.8125rem);
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    margin-bottom: 4px;
+}
+
+.callAction {
+    background-color: #990000;
+    color: white;
+}
+
+.callAction {
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.callAction :hover {
+    transform: translate(5px, -10px);
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 1023px) {
+    .routeContent {
+        padding: 30px 40px;
+    }
+}
+
+@media (max-width: 767px) {
+    .routeContent {
+        padding: 30px 40px;
+    }
+
+    .routeList small {
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+    }
+
+    .routeList span {
+        font-size: 0.825rem;
+    }
+
+    .route {
+        grid-template-columns: 1fr;
+    }
+
+    .route>* {
+        min-width: 0;
+    }
+}
