@@ -1,3 +1,4 @@
+"use client";
 import styles from "./WhyUs.module.css";
 import aboutImg from "../assets/about.jpg";
 import { useLanguage } from "@/context/LanguageContext"

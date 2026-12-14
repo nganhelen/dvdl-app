@@ -15,11 +15,11 @@
 }
 
 .contactContent h1 {
-    color: #990000;
+    color: var(--dark-red);
 }
 
 .contactContent p {
-    color: grey;
+    color: var(--slate-gray);
 }
 
 .contactForm {
@@ -43,7 +43,7 @@
 }
 
 .contactForm button {
-    background-color: #990000;
+    background-color: var(--dark-red);
     color: white;
     display: flex;
     flex-direction: row;
@@ -64,13 +64,13 @@
     outline: none;
     border: none;
     font-size: clamp(0.9375rem, 0.4vw + 0.82rem, 1.25rem);
-    border-bottom: 1px solid #cbd0c8;
-    color: #1c1e1d;
+    border-bottom: 1px solid var(--slate-gray);
+    color: var(--charcoal-black);
 }
 
 .contactForm input::placeholder,
 .contactForm textarea::placeholder {
-    color: #8c928d;
+    color: var(--slate-gray);
     font-size: clamp(0.8125rem, 0.2vw + 0.75rem, 0.9375rem);
 }
 

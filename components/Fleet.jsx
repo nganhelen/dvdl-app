@@ -1,3 +1,4 @@
+"use client";
 import styles from "./Fleet.module.css";
 import { useLanguage } from "@/context/LanguageContext";
 import service1Img from "../assets/service1.jpg";
@@ -24,7 +25,7 @@ export default function Fleet() {
             <div className={styles.fleetImage}>
                 {fleetItems.map((item) => (
                     <div key={item.id}>
-                        <img src={item.img?.src ?? item.img} alt={item.label} />
+                        <img src={item.img.src} alt={item.label} />
                         <p>{item.label}</p>
                     </div>
                 ))}

@@ -11,7 +11,7 @@
     align-items: center;
     gap: 32px;
     background: transparent;
-    color: #ffffff;
+    color: white;
     z-index: 10;
 }
 
@@ -41,7 +41,7 @@
 }
 
 .navbar a:hover {
-    color: #990000;
+    color: var(--dark-red);
 }
 
 .navbar span {

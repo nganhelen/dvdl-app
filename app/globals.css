@@ -4,6 +4,18 @@
     box-sizing: border-box;
 }
 
+:root {
+    --dark-green: #006700;
+    --pine-green: #17331f;
+    --pastel-pink: #d78ea3;
+    --berry-pink: #d42a53;
+    --dark-red: #990000;
+    --vivid-red: #FF0000;
+    --slate-gray: #68716c;
+    --mint-white: #dfe7df;
+    --charcoal-black: #1c1c1c;
+}
+
 body {
     margin: 0;
     background: var(--background);

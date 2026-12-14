@@ -1,3 +1,4 @@
+"use client";
 import styles from "./Footer.module.css";
 import { useLanguage } from "@/context/LanguageContext"
 import {
@@ -31,13 +32,13 @@ export default function Footer() {
                 </div>
                 <div>
                     <p className={styles.footerLabel}>{t.footer.connectLabel}</p>
-                    <a href={`tel:${+84913779549}`}><Phone size={15} /> 0913 779549</a>
-                    <a href="mailto:nganhelen2@gmail.com"><Mail size={15} /> thuyhangtravel@gmail.com</a>
+                    <a href={`tel:${+84913779549}`}><Phone size={16} /> 0913 779549</a>
+                    <a href="mailto:nganhelen2@gmail.com"><Mail size={16} /> thuyhangtravel@gmail.com</a>
                     <a
                         href="https://maps.app.goo.gl/1ag2zbNWnXMj4SPB7"
                         target="_blank"
                         rel="noopener noreferrer"
-                    ><MapPin size={15} />
+                    ><MapPin size={16} />
                         {t.footer.address}
                     </a>
                 </div>

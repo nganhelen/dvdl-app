@@ -1,3 +1,4 @@
+"use client";
 import styles from "./Route.module.css";
 import { useLanguage } from "@/context/LanguageContext"
 import routeImg from "../assets/route.jpg";
@@ -19,11 +20,11 @@ export default function Route() {
                 <p>{t.route.description}</p>
                 <div className={styles.routeList}>
                     <div>
-                        <MapPin size={19} />
+                        <MapPin size={20} />
                         <span><small>{t.route.departureLabel}</small>{t.route.departureValue}</span>
                     </div>
                     <div>
-                        <Zap size={19} />
+                        <Zap size={20} />
                         <span><small>{t.route.destinationLabel}</small>{t.route.destinationValue}</span>
                     </div>
                 </div>

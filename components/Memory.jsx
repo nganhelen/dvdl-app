@@ -1,3 +1,4 @@
+"use client";
 import styles from "./Memory.module.css";
 import { useLanguage } from "@/context/LanguageContext";
 import mem1 from "../assets/mem1.jpg";

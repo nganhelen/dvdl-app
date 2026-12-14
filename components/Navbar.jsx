@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Globe, Menu, Phone, X } from "lucide-react";
+import { Globe } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import logo from "../assets/logo.png";
 import styles from "./Navbar.module.css";
 
 export default function Navbar({ isScrolled = false }) {
@@ -56,9 +55,7 @@ export default function Navbar({ isScrolled = false }) {
   return (
     <nav ref={headerRef} className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""}`}>
       {navItems.map((item) => (
-        <div key={item.id}>
-          <a href={item.href} onClick={handleLinkClick}>{item.label}</a>
-        </div>
+        <a key={item.id} href={item.href} onClick={handleLinkClick}>{item.label}</a>
       ))}
       <div className={styles.langSwitch}>
         <Globe size={16} />
@@ -67,7 +64,7 @@ export default function Navbar({ isScrolled = false }) {
           onClick={() => toggleLang("vi")}
           className="vi-lang"
           style={{ color: lang === "vi" ? "#990000" : "inherit" }}>VI</button>
-        <span style={{ fontSize: 15 }}>/</span>
+        <span style={{ fontSize: 16 }}>/</span>
         <button
           type="button"
           onClick={() => toggleLang("en")}

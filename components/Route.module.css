@@ -24,16 +24,16 @@
     line-height: 2;
     font-size: clamp(0.75rem, 0.4vw + 0.65rem, 1.25rem);
     text-transform: uppercase;
-    color: #68716c;
+    color: var(--slate-gray);
 }
 
 .routeContent em {
-    color: #990000;
+    color: var(--dark-red);
     font-size: clamp(1.5rem, 1.8vw + 1rem, 2.5rem);
 }
 
 .routeContent button {
-    background-color: #990000;
+    background-color: var(--dark-red);
     border-radius: 8px;
     font-size: clamp(0.9375rem, 0.4vw + 0.82rem, 1.25rem);
     padding: 10px 10px;
@@ -55,7 +55,7 @@
     flex-direction: row;
     justify-content: center;
     margin-top: 20px;
-    color: #89928c;
+    color: var(--slate-gray);
 }
 
 .routeContent a {
@@ -67,8 +67,8 @@
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
-    border-bottom: 1px solid #68716c;
-    border-top: 1px solid #68716c;
+    border-bottom: 1px solid var(--slate-gray);
+    border-top: 1px solid var(--slate-gray);
     margin: 10px 20px;
 }
 
@@ -76,12 +76,12 @@
     display: flex;
     align-items: center;
     padding: 10px 0;
-    border-bottom: 1px solid #cbd2cc;
-    color: #006700;
+    border-bottom: 1px solid var(--mint-white);
+    color: var(--dark-green);
 }
 
 .routeList span {
-    color: #202423;
+    color: var(--charcoal-black);
     font-size: clamp(0.9375rem, 0.35vw + 2.5rem, 1.5rem);
     padding: 10px;
     line-height: 1.4;
@@ -89,7 +89,7 @@
 
 .routeList small {
     display: block;
-    color: #7c8580;
+    color: var(--slate-gray);
     font-size: clamp(0.75rem, 0.15vw + 0.7rem, 0.8125rem);
     line-height: 1.4;
     text-transform: uppercase;
@@ -98,7 +98,7 @@
 }
 
 .callAction {
-    background-color: #990000;
+    background-color: var(--dark-red);
     color: white;
 }
 

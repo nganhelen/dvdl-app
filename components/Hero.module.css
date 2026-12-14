@@ -69,12 +69,12 @@
 }
 
 .callAction {
-    background-color: #990000;
+    background-color: var(--dark-red);
     color: white;
 }
 
 .exploreAction {
-    background-color: #FFFFFF;
+    background-color: white;
 }
 
 .callAction,

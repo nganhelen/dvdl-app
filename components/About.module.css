@@ -1,6 +1,6 @@
 .about {
     position: relative;
-    color: black;
+    color: var(--charcoal-black);
     display: grid;
     grid-template-columns: repeat(2, 1fr);
 }
@@ -23,7 +23,7 @@
     height: 140px;
     right: 20px;
     bottom: 40px;
-    background-color: #006700;
+    background-color: var(--dark-green);
     padding: 25px;
     font-size: clamp(1.5rem, 1.8vw + 1rem, 2.5rem);
     color: white;
@@ -45,7 +45,7 @@
 }
 
 .aboutLine1 {
-    color: #68716c;
+    color: var(--slate-gray);
     font-size: clamp(1rem, 0.4vw + 0.75rem, 1.45rem);
     justify-self: left;
 }
@@ -55,19 +55,19 @@
 }
 
 .aboutLine2 em {
-    color: #d42a53;
+    color: var(--berry-red);
     font-size: clamp(1.5rem, 2vw + 1rem, 2.8125rem);
     justify-self: left;
 }
 
 .aboutLine3,
 .aboutLine4 {
-    color: #68716c;
+    color: var(--slate-gray);
 }
 
 .about a {
     text-decoration: none;
-    color: #990000;
+    color: var(--dark-red);
 }
 
 .textLink {
@@ -76,7 +76,7 @@
 }
 
 .textLink:hover {
-    color: #B80000;
+    color: var(--vivid-red);
     transform: translate(-5px, -7px);
 }
 
@@ -111,4 +111,37 @@
     .about>* {
         min-width: 0;
     }
+}
+
+.aboutImage,
+.aboutContent>* {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.about.isVisible .aboutImage,
+.about.isVisible .aboutContent>* {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.about.isVisible .aboutLine1 {
+    transition-delay: 0.08s;
+}
+
+.about.isVisible .aboutLine2 {
+    transition-delay: 0.16s;
+}
+
+.about.isVisible .aboutLine3 {
+    transition-delay: 0.24s;
+}
+
+.about.isVisible .aboutLine4 {
+    transition-delay: 0.32s;
+}
+
+.about.isVisible .textLink {
+    transition-delay: 0.4s;
 }

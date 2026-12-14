@@ -1,18 +1,41 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
 import styles from "./About.module.css";
 import aboutImg from "../assets/about.jpg";
 import { useLanguage } from "@/context/LanguageContext"
 import { ArrowRight } from 'lucide-react';
-console.log("Styles:", styles);
-console.log("About class:", styles.about);
 
 export default function About() {
     const { t } = useLanguage();
+    const sectionRef = useRef(null);
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        const el = sectionRef.current;
+        if (!el) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.unobserve(el);
+                }
+            },
+            {
+                threshold: 0.15,
+                rootMargin: "0px 0px -40px 0px",
+            }
+        );
+        observer.observe(el);
+
+        return () => observer.disconnect();
+    }, []);
 
     return (
         <div
-            className={styles.about}
+            ref={sectionRef}
+            className={`${styles.about} ${isVisible ? styles.isVisible : ""}`}
             id="about"
-            data-test="about-module-test"
         >
             <div className={styles.aboutImage}>
                 <img src={aboutImg.src} alt="" />

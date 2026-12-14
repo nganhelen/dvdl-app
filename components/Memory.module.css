@@ -1,14 +1,14 @@
 .memoryTitle h2 {
     display: flex;
     margin-left: 20px;
-    color: black;
+    color: var(--charcoal-black);
     justify-content: center;
 }
 
 .memoryTitle h1 {
     padding-top: 20px;
     margin-left: 20px;
-    color: #990000;
+    color: var(--dark-red);
 }
 
 .memoryImage {

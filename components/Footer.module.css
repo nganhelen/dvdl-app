@@ -1,7 +1,7 @@
 .footer {
     display: grid;
-    background: #17331f;
-    color: #dfe7df;
+    background: var(--pine-green);
+    color: var(--mint-white);
     padding: 70px 7vw 25px;
 }
 
@@ -13,7 +13,7 @@
 }
 
 .footerLabel {
-    color: #d78ea3;
+    color: var(--pastel-pink);
     font-size: clamp(0.875rem, 0.25vw + 0.8rem, 1.1rem);
     letter-spacing: .16em;
     margin: 8px 0 20px;
@@ -25,11 +25,11 @@
     text-decoration: none;
     font-size: clamp(0.875rem, 0.2vw + 0.8rem, 1rem);
     margin: 0 0 13px;
-    color: #b9c9bb;
+    color: var(--mint-white);
 }
 
 .footer a:hover {
-    color: #990000;
+    color: var(--pastel-pink);
 }
 
 .footer p {
@@ -40,7 +40,7 @@
     display: flex;
     justify-content: space-around;
     gap: 10px;
-    border-top: 1px solid #8c928d;
+    border-top: 1px solid var(--slate-gray);
     padding-top: 10px;
     font-size: 10px;
 }

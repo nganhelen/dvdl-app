@@ -10,17 +10,17 @@
 .serviceContent h1 {
     padding-top: 20px;
     margin-left: 20px;
-    color: #990000;
+    color: var(--dark-red);
 }
 
 .serviceContent h2 {
     margin-left: 20px;
-    color: black;
+    color: var(--charcoal-black);
 }
 
 .serviceContent p {
     margin-left: 20px;
-    color: grey;
+    color: var(--slate-gray);
 }
 
 .serviceType {
@@ -49,7 +49,7 @@
     display: flex;
     flex-direction: row;
     gap: 10px;
-    color: #990000;
+    color: var(--dark-red);
     text-decoration: none;
     align-items: center;
     margin: auto 20px;
@@ -59,13 +59,13 @@
 
 .serviceType h2 {
     margin: 20px;
-    color: black;
+    color: var(--charcoal-black);
 }
 
 .serviceType p {
     display: flex;
     margin: 0 20px 16px;
-    color: grey;
+    color: var(--slate-gray);
 }
 
 .serviceType img {
