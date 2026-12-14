@@ -6,6 +6,7 @@ import service1Img from "../assets/service1.jpg";
 import service2Img from "../assets/service2.jpg";
 import service3Img from "../assets/service3.jpg";
 import service4Img from "../assets/service4.jpg";
+import Reveal from "@/components/ScrollReveal";
 
 export default function Service() {
     const { t } = useLanguage();
@@ -19,18 +20,21 @@ export default function Service() {
     return (
         <div className={styles.service} id="service">
             <div className={styles.serviceContent}>
-                <h1>{t.service.eyebrow}</h1>
-                <h2>{t.service.title}</h2>
-                <p>{t.service.description}</p>
+                <Reveal variant="up" delay={0}>
+                    <h1>{t.service.eyebrow}</h1>
+                    <h2>{t.service.title}</h2>
+                    <p>{t.service.description}</p>
+                </Reveal>
+
             </div>
             <div className={styles.serviceType}>
-                {serviceItems.map((item) => (
-                    <div className={styles[item.id]} key={item.id}>
+                {serviceItems.map((item, index) => (
+                    <Reveal className={styles[item.id]} variant="up" key={item.id} delay={index * 200}>
                         <img src={item.image.src} alt="" />
                         <h2>{item.title}</h2>
                         <p>{item.description}</p>
                         <a className="text-link" href="#contact">{t.service.cta} <ArrowRight size={16} /></a>
-                    </div>
+                    </Reveal>
                 ))}
             </div>
         </div>)

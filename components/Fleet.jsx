@@ -5,6 +5,7 @@ import service1Img from "../assets/service1.jpg";
 import service2Img from "../assets/service2.jpg";
 import service3Img from "../assets/service3.jpg";
 import service4Img from "../assets/service4.jpg";
+import Reveal from "@/components/ScrollReveal";
 
 export default function Fleet() {
     const { t } = useLanguage();
@@ -16,18 +17,22 @@ export default function Fleet() {
     ];
 
     return (
+
         <div className={styles.fleet} id="fleet">
-            <div className={styles.fleetContent}>
-                <h1>{t.fleet.eyebrow}</h1>
-                <h2>{t.fleet.title}</h2>
-                <p>{t.fleet.description}</p>
-            </div>
+            <Reveal variant="up" delay={0}>
+                <div className={styles.fleetContent}>
+                    <h1>{t.fleet.eyebrow}</h1>
+                    <h2>{t.fleet.title}</h2>
+                    <p>{t.fleet.description}</p>
+                </div>
+            </Reveal>
+
             <div className={styles.fleetImage}>
-                {fleetItems.map((item) => (
-                    <div key={item.id}>
+                {fleetItems.map((item, index) => (
+                    <Reveal variant="up" key={item.id} delay={index * 200}>
                         <img src={item.img.src} alt={item.label} />
                         <p>{item.label}</p>
-                    </div>
+                    </Reveal>
                 ))}
             </div>
         </div>)

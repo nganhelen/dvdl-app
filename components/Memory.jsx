@@ -7,6 +7,7 @@ import mem3 from "../assets/mem3.jpg";
 import mem4 from "../assets/mem4.jpg";
 import mem5 from "../assets/mem5.jpg";
 import mem6 from "../assets/mem6.jpg";
+import Reveal from "@/components/ScrollReveal";
 
 export default function Memory() {
     const { t } = useLanguage();
@@ -21,15 +22,20 @@ export default function Memory() {
 
     return (
         <div className={styles.memory} id="memory">
-            <div className={styles.memoryTitle}>
-                <h1>{t.memory.eyebrow}</h1>
-                <h2>{t.memory.title}</h2>
-            </div>
+            <Reveal variant="up" delay={0}>
+                <div className={styles.memoryTitle}>
+                    <h1>{t.memory.eyebrow}</h1>
+                    <h2>{t.memory.title}</h2>
+                </div>
+            </Reveal>
+
             <div className={styles.memoryImage}>
                 {MEMORIES.map(({ id, image, location }) => (
                     <figure className={styles.galleryItem} key={id}>
-                        <img src={image.src} alt={location} />
-                        <figcaption>{location}</figcaption>
+                        <Reveal variant="zoom" delay={0}>
+                            <img src={image.src} alt={location} />
+                            <figcaption>{location}</figcaption>
+                        </Reveal>
                     </figure>
                 ))}
             </div>

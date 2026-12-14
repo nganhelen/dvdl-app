@@ -13,6 +13,8 @@
 }
 
 .aboutImage img {
+    place-self: center;
+    margin-top: 20px;
     max-width: 90%;
     max-height: 80%;
 }
@@ -111,37 +113,4 @@
     .about>* {
         min-width: 0;
     }
-}
-
-.aboutImage,
-.aboutContent>* {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.about.isVisible .aboutImage,
-.about.isVisible .aboutContent>* {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.about.isVisible .aboutLine1 {
-    transition-delay: 0.08s;
-}
-
-.about.isVisible .aboutLine2 {
-    transition-delay: 0.16s;
-}
-
-.about.isVisible .aboutLine3 {
-    transition-delay: 0.24s;
-}
-
-.about.isVisible .aboutLine4 {
-    transition-delay: 0.32s;
-}
-
-.about.isVisible .textLink {
-    transition-delay: 0.4s;
 }

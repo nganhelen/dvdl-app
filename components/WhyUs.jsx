@@ -3,23 +3,31 @@ import styles from "./WhyUs.module.css";
 import aboutImg from "../assets/about.jpg";
 import { useLanguage } from "@/context/LanguageContext"
 import { Check } from 'lucide-react';
+import Reveal from "@/components/ScrollReveal";
 
 export default function WhyUs() {
     const { t } = useLanguage();
 
     return (
         <div className={styles.whyUs} id="whyUs">
-            <img src={aboutImg.src} alt="" />
+            <Reveal variant="zoom" delay={0}>
+                <img src={aboutImg.src} alt="" />
+            </Reveal>
+
+
             <div className={styles.whyUsContent}>
-                <h1>{t.whyUs.eyebrow}</h1>
-                <h2>{t.whyUs.titleLine1}</h2>
-                <h3>{t.whyUs.titleLine2}</h3>
+                <Reveal variant="left" delay={80}>
+                    <h1>{t.whyUs.eyebrow}</h1>
+                    <h2>{t.whyUs.titleLine1}</h2>
+                    <h3>{t.whyUs.titleLine2}</h3>
+                </Reveal>
+
                 <div className={styles.benefits}>
-                    {t.whyUs.benefits.map(({ title, text }) =>
-                        <div className={styles.benefit} key={title}>
+                    {t.whyUs.benefits.map(({ title, text, index }) =>
+                        <Reveal variant="zoom" delay={index * 200} className={styles.benefit} key={title}>
                             <span className={styles.checkBadge}><Check size={20} /></span>
                             <div><strong>{title}</strong><p>{text}</p></div>
-                        </div>)}
+                        </Reveal>)}
                 </div>
             </div>
         </div>)
