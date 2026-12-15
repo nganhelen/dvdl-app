@@ -2,11 +2,12 @@
 import styles from "./Service.module.css";
 import { useLanguage } from "@/context/LanguageContext"
 import { ArrowRight } from 'lucide-react';
-import service1Img from "../assets/service1.jpg";
-import service2Img from "../assets/service2.jpg";
-import service3Img from "../assets/service3.jpg";
-import service4Img from "../assets/service4.jpg";
+import service1Img from "@/assets/service1.jpg";
+import service2Img from "@/assets/service2.jpg";
+import service3Img from "@/assets/service3.jpg";
+import service4Img from "@/assets/service4.jpg";
 import Reveal from "@/components/ScrollReveal";
+import Image from "next/image";
 
 export default function Service() {
     const { t } = useLanguage();
@@ -21,7 +22,7 @@ export default function Service() {
         <div className={styles.service} id="service">
             <div className={styles.serviceContent}>
                 <Reveal variant="up" delay={0}>
-                    <h1>{t.service.eyebrow}</h1>
+                    <p className={styles.eyebrow}>{t.service.eyebrow}</p>
                     <h2>{t.service.title}</h2>
                     <p>{t.service.description}</p>
                 </Reveal>
@@ -30,10 +31,10 @@ export default function Service() {
             <div className={styles.serviceType}>
                 {serviceItems.map((item, index) => (
                     <Reveal className={styles[item.id]} variant="up" key={item.id} delay={index * 200}>
-                        <img src={item.image.src} alt="" />
+                        <Image src={item.image} alt="" />
                         <h2>{item.title}</h2>
                         <p>{item.description}</p>
-                        <a className="text-link" href="#contact">{t.service.cta} <ArrowRight size={16} /></a>
+                        <a href="#contact">{t.service.cta} <ArrowRight size={16} /></a>
                     </Reveal>
                 ))}
             </div>

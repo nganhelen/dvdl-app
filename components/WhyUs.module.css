@@ -11,7 +11,7 @@
     justify-self: center;
 }
 
-.whyUsContent h1 {
+.whyUsContent .eyebrow {
     padding-top: 20px;
     margin-left: 20px;
     color: var(--dark-red);

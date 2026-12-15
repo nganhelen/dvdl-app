@@ -7,7 +7,7 @@
     justify-items: left;
 }
 
-.serviceContent h1 {
+.serviceContent .eyebrow {
     padding-top: 20px;
     margin-left: 20px;
     color: var(--dark-red);
@@ -55,6 +55,10 @@
     margin: auto 20px;
     margin-inline: 20px;
     padding-top: 16px;
+}
+
+.serviceType a:hover {
+    color: var(--vivid-red);
 }
 
 .serviceType h2 {

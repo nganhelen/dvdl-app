@@ -1,9 +1,11 @@
 "use client";
 import styles from "./Route.module.css";
 import { useLanguage } from "@/context/LanguageContext"
-import routeImg from "../assets/route.jpg";
+import routeImg from "@/assets/route.jpg";
 import { MapPin, Phone, Zap } from 'lucide-react';
 import Reveal from "@/components/ScrollReveal";
+import { siteConfig } from "@/data/siteConfig";
+import Image from "next/image";
 
 export default function Route() {
     const { t } = useLanguage();
@@ -11,12 +13,12 @@ export default function Route() {
     return (
         <div className={styles.route} id="route">
             <Reveal variant="right" delay={0}>
-                <img src={routeImg.src} alt="" />
+                <Image src={routeImg} alt="" />
             </Reveal>
 
             <div className={styles.routeContent}>
                 <Reveal variant="up" delay={0}>
-                    <h1 className="eyebrow">{t.route.eyebrow}</h1>
+                    <p className={styles.eyebrow}>{t.route.eyebrow}</p>
                     <h2>{t.route.titleLine1}
                         <br />
                         <em>{t.route.titleLine2}</em>
@@ -36,10 +38,10 @@ export default function Route() {
                 </div>
 
                 <Reveal variant="up" delay={160}>
-                    <button className={styles.callAction}>
-                        <span>{t.route.quoteBtn}</span>
+                    <a href={`tel:${siteConfig.phone}`} className={styles.callAction}>
+                        <span>{t.hero.callNow}</span>
                         <Phone size={16} />
-                    </button>
+                    </a>
                     <p className={styles.routeNote}>{t.route.note}</p>
                 </Reveal>
             </div>

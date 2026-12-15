@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Globe } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import styles from "./Navbar.module.css";
+import { siteConfig } from "@/data/siteConfig";
 
 export default function Navbar({ isScrolled = false }) {
   const { lang, toggleLang, t } = useLanguage();
@@ -62,16 +63,14 @@ export default function Navbar({ isScrolled = false }) {
         <button
           type="button"
           onClick={() => toggleLang("vi")}
-          className="vi-lang"
-          style={{ color: lang === "vi" ? "#990000" : "inherit" }}>VI</button>
+          className={lang === "vi" ? styles.active : ""}>VI</button>
         <span style={{ fontSize: 16 }}>/</span>
         <button
           type="button"
           onClick={() => toggleLang("en")}
-          className="en-lang"
-          style={{ color: lang === "en" ? "#990000" : "inherit" }}>EN</button>
+          className={lang === "en" ? styles.active : ""}>EN</button>
       </div>
-      <span>Hotline</span>
+      <a href={`tel:${siteConfig.phone}`}>Hotline</a>
     </nav>
   );
 }

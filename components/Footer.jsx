@@ -6,7 +6,7 @@ import {
     MapPin,
     Phone,
 } from 'lucide-react';
-
+import { siteConfig } from "@/data/siteConfig";
 
 export default function Footer() {
     const { t } = useLanguage();
@@ -32,8 +32,8 @@ export default function Footer() {
                 </div>
                 <div>
                     <p className={styles.footerLabel}>{t.footer.connectLabel}</p>
-                    <a href={`tel:${+84913779549}`}><Phone size={16} /> 0913 779549</a>
-                    <a href="mailto:nganhelen2@gmail.com"><Mail size={16} /> thuyhangtravel@gmail.com</a>
+                    <a href={`tel:${siteConfig.phone}`}><Phone size={16} /> {siteConfig.phoneDisplay}</a>
+                    <a href={`mailto:${siteConfig.email}`}><Mail size={16} /> {siteConfig.email}</a>
                     <a
                         href="https://maps.app.goo.gl/1ag2zbNWnXMj4SPB7"
                         target="_blank"

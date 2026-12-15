@@ -3,7 +3,7 @@
     color: grey;
 }
 
-.fleetContent h1 {
+.fleet .eyebrow {
     padding-top: 20px;
     margin-left: 20px;
     color: var(--dark-red);

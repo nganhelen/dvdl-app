@@ -2,37 +2,37 @@
 import { useState } from "react";
 import styles from "./Contact.module.css";
 import { useLanguage } from "@/context/LanguageContext"
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Bus } from 'lucide-react';
 import Reveal from "@/components/ScrollReveal";
 
 export default function Contact() {
     const { t } = useLanguage();
+    const [status, setStatus] = useState("idle");
 
-    const [isSending, setIsSending] = useState(false);
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setIsSending(true);
+        const form = e.currentTarget;
+        setStatus("sending");
 
         try {
-            const formData = new FormData(e.currentTarget);
-
             const res = await fetch("https://api.web3forms.com/submit", {
                 method: "POST",
-                body: formData,
+                body: new FormData(form),
             });
             const data = await res.json();
-            if (data.success) {
-                e.currentTarget.reset();
-            }
-        } finally {
-            setIsSending(false);
+            if (!data.success) throw new Error(data.message);
+
+            form.reset();
+            setStatus("sent");
+        } catch {
+            setStatus("error");
         }
     };
     return (
         <div className={styles.contact} id="contact">
             <div className={styles.contactContent}>
                 <Reveal variant="right" delay={0}>
-                    <h1>{t.contact.eyebrow}</h1>
+                    <p className={styles.eyebrow}>{t.contact.eyebrow}</p>
                     <h2>
                         {t.contact.titleLine1} <br />
                         <span>{t.contact.titleLine2}</span>
@@ -59,12 +59,36 @@ export default function Contact() {
                                 placeholder={t.contact.messagePlaceholder} />
                         </div>
 
-                        <button type="submit" className="submit" disabled={isSending}>
-                            <span>{t.contact.submitBtn}</span>
+                        <button type="submit" disabled={status === "sending"}>
+                            <span>{status === "sending" ? t.contact.sendingBtn : t.contact.submitBtn}</span>
                             <ArrowRight size={18} />
                         </button>
+                        {status === "sent" && (
+                            <p className={styles.successMsg} role="status">
+                                {t.contact.sentMsg}
+                            </p>
+                        )}
+
+                        {status === "error" && (
+                            <p className={styles.errorMsg} role="alert">
+                                {t.contact.errorMsg}
+                            </p>
+                        )}
                     </form>
                 </Reveal>
             </div>
-        </div>)
+            {status === "sending" && (
+                <div className={styles.sendingOverlay} role="status" aria-live="polite">
+                    <div className={styles.sendingStage}>
+                        <div className={styles.drivingBus}>
+                            <Bus size={50} />
+                        </div>
+                        <p className={styles.sendingText}>
+                            Sending<span className={styles.dots}><span>.</span><span>.</span><span>.</span></span>
+                        </p>
+                    </div>
+                </div>
+            )}
+        </div>
+    )
 };

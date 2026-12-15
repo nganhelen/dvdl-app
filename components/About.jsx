@@ -1,9 +1,11 @@
 "use client";
 import styles from "./About.module.css";
-import aboutImg from "../assets/about.jpg";
+import aboutImg from "@/assets/about.jpg";
 import { useLanguage } from "@/context/LanguageContext"
 import { ArrowRight } from 'lucide-react';
 import Reveal from "@/components/ScrollReveal";
+import { siteConfig } from "@/data/siteConfig";
+import Image from "next/image";
 
 export default function About() {
     const { t } = useLanguage();
@@ -13,10 +15,10 @@ export default function About() {
 
             <Reveal variant="right" delay={0}>
                 <div className={styles.aboutImage}>
-                    <img src={aboutImg.src} alt="" />
+                    <Image src={aboutImg} alt="" />
                     <div className={styles.sinceTag}>
                         <div className={styles.since}>SINCE</div>
-                        <div>2001</div>
+                        <div>{siteConfig.foundedYear}</div>
                     </div>
                 </div>
             </Reveal>

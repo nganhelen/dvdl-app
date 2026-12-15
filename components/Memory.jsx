@@ -1,13 +1,14 @@
 "use client";
 import styles from "./Memory.module.css";
 import { useLanguage } from "@/context/LanguageContext";
-import mem1 from "../assets/mem1.jpg";
-import mem2 from "../assets/mem2.jpg";
-import mem3 from "../assets/mem3.jpg";
-import mem4 from "../assets/mem4.jpg";
-import mem5 from "../assets/mem5.jpg";
-import mem6 from "../assets/mem6.jpg";
+import mem1 from "@/assets/mem1.jpg";
+import mem2 from "@/assets/mem2.jpg";
+import mem3 from "@/assets/mem3.jpg";
+import mem4 from "@/assets/mem4.jpg";
+import mem5 from "@/assets/mem5.jpg";
+import mem6 from "@/assets/mem6.jpg";
 import Reveal from "@/components/ScrollReveal";
+import Image from "next/image";
 
 export default function Memory() {
     const { t } = useLanguage();
@@ -24,7 +25,7 @@ export default function Memory() {
         <div className={styles.memory} id="memory">
             <Reveal variant="up" delay={0}>
                 <div className={styles.memoryTitle}>
-                    <h1>{t.memory.eyebrow}</h1>
+                    <p className={styles.eyebrow}>{t.memory.eyebrow}</p>
                     <h2>{t.memory.title}</h2>
                 </div>
             </Reveal>
@@ -33,7 +34,7 @@ export default function Memory() {
                 {MEMORIES.map(({ id, image, location }) => (
                     <figure className={styles.galleryItem} key={id}>
                         <Reveal variant="zoom" delay={0}>
-                            <img src={image.src} alt={location} />
+                            <Image src={image} alt={location} />
                             <figcaption>{location}</figcaption>
                         </Reveal>
                     </figure>

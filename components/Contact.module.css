@@ -14,7 +14,7 @@
     padding-left: 30px;
 }
 
-.contactContent h1 {
+.contactContent .eyebrow {
     color: var(--dark-red);
 }
 
@@ -51,7 +51,7 @@
     justify-self: center;
     align-items: center;
     gap: 10px;
-    font-size: clamp(0.9375rem, 0.4vw + 0.82rem, 1.25rem);
+    font-size: var(--text-sm);
     border: none;
     padding: 10px 10px;
     width: fit-content;
@@ -63,7 +63,7 @@
     background: transparent;
     outline: none;
     border: none;
-    font-size: clamp(0.9375rem, 0.4vw + 0.82rem, 1.25rem);
+    font-size: var(--text-sm);
     border-bottom: 1px solid var(--slate-gray);
     color: var(--charcoal-black);
 }
@@ -71,7 +71,96 @@
 .contactForm input::placeholder,
 .contactForm textarea::placeholder {
     color: var(--slate-gray);
-    font-size: clamp(0.8125rem, 0.2vw + 0.75rem, 0.9375rem);
+    font-size: var(--text-sm);
+}
+
+/* SENDING MAILS */
+.sendingOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.sendingStage {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+.drivingBus {
+    display: inline-block;
+    color: #006700;
+    animation: drive-across 1.8s linear infinite;
+}
+
+@keyframes drive-across {
+    0% {
+        transform: translateX(-220px);
+    }
+
+    100% {
+        transform: translateX(220px);
+    }
+}
+
+.sendingText {
+    margin-top: 12px;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: #111;
+}
+
+.dots span {
+    opacity: 0;
+    animation: dot-blink 1.2s linear infinite;
+}
+
+.dots span:nth-child(2) {
+    animation-delay: 0.2s;
+    /* 0.2 seconds after the first dot. */
+}
+
+.dots span:nth-child(3) {
+    animation-delay: 0.4s;
+    /* 0.4 seconds after the first dot. */
+}
+
+@keyframes dot-blink {
+
+    0%,
+    20% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.successMsg {
+    margin-top: 10px;
+    color: var(--dark-green);
+    font-size: 0.9rem;
+}
+
+.errorMsg {
+    margin-top: 10px;
+    color: var(--dark-red);
+    font-size: 0.9rem;
 }
 
 @media (max-width: 1023px) {

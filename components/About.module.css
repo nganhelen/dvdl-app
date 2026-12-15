@@ -27,14 +27,14 @@
     bottom: 40px;
     background-color: var(--dark-green);
     padding: 25px;
-    font-size: clamp(1.5rem, 1.8vw + 1rem, 2.5rem);
+    font-size: var(--text-2xl);
     color: white;
     text-align: center;
     align-content: center;
 }
 
 .since {
-    font-size: clamp(0.75rem, 0.25vw + 0.6875rem, 1.25rem);
+    font-size: var(--text-xs);
 }
 
 .aboutContent {
@@ -48,7 +48,7 @@
 
 .aboutLine1 {
     color: var(--slate-gray);
-    font-size: clamp(1rem, 0.4vw + 0.75rem, 1.45rem);
+    font-size: var(--text-base);
     justify-self: left;
 }
 
@@ -58,7 +58,7 @@
 
 .aboutLine2 em {
     color: var(--berry-red);
-    font-size: clamp(1.5rem, 2vw + 1rem, 2.8125rem);
+    font-size: var(--text-2xl);
     justify-self: left;
 }
 
@@ -69,6 +69,9 @@
 
 .about a {
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: var(--dark-red);
 }
 

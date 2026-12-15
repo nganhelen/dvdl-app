@@ -1,3 +1,5 @@
+import { siteConfig } from "@/data/siteConfig";
+
 export const translations = {
     vi: {
         nav: {
@@ -75,7 +77,7 @@ export const translations = {
             titleLine1: "Điều tạo nên,",
             titleLine2: "một chuyến đi tốt.",
             benefits: [
-                { title: "Kinh nghiệm từ năm 2006", text: "Vững vàng qua từng cung đường." },
+                { title: `Kinh nghiệm từ năm ${siteConfig.foundedYear}`, text: "Vững vàng qua từng cung đường." },
                 { title: "Xe sạch sẽ, bảo dưỡng định kỳ", text: "Thoải mái trong từng khoảnh khắc." },
                 { title: "Đón khách đúng giờ", text: "Tôn trọng thời gian của bạn." },
                 { title: "Giá cả hợp lý, minh bạch", text: "Tư vấn rõ ràng trước mỗi chuyến đi." },
@@ -108,6 +110,9 @@ export const translations = {
             messageLabel: "NỘI DUNG CẦN TƯ VẤN",
             messagePlaceholder: "Bạn đang cần hỗ trợ cho chuyến đi nào?",
             submitBtn: "Gửi yêu cầu",
+            sendingBtn: "Đang gửi...",
+            sentMsg: "Gửi thành công! Chúng tôi sẽ liên hệ lại sớm.",
+            errorMsg: "Gửi thất bại, vui lòng thử lại.",
         },
         footer: {
             companyName: "CÔNG TY TNHH VẬN TẢI VÀ DU LỊCH THÚY HẰNG",
@@ -196,7 +201,7 @@ export const translations = {
             titleLine1: "What makes,",
             titleLine2: "a great journey.",
             benefits: [
-                { title: "Experience since 2006", text: "Proven reliability across every road." },
+                { title: `Experience since ${siteConfig.foundedYear}`, text: "Proven reliability across every road." },
                 { title: "Clean, regularly maintained vehicles", text: "Comfort in every moment." },
                 { title: "Punctual pick-ups", text: "Respecting your valuable time." },
                 { title: "Fair, transparent pricing", text: "Clear consultation before every trip." },
@@ -228,14 +233,17 @@ export const translations = {
             phonePlaceholder: "Phone number",
             messageLabel: "INQUIRY DETAILS",
             messagePlaceholder: "Which trip do you need assistance with?",
-            submitBtn: "Send Request",
+            submitBtn: "Send request",
+            sendingBtn: "Sending...",
+            sentMsg: "Sent successfully! We will get back to you soon.",
+            errorMsg: "Failed to send. Please try again.",
         },
         footer: {
             companyName: "THUY HANG TRANSPORT AND TRAVEL CO., LTD",
             slogan: "Your Trip – Our Mission",
             exploreLabel: "Explore",
             connectLabel: "Connect",
-            address: "1360 Tran Cao Van Quarter, Dau Giay, Dong Nai, Vietnam",
+            address: "1360 Tran Cao Van, Dau Giay, Dong Nai, Vietnam",
             copyright: "© 2024 Thuy Hang Travel Service. All rights reserved.",
             taxId: "Tax ID: 3604073408",
             backToTop: "Back to top ↑",

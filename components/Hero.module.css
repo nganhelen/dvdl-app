@@ -45,8 +45,6 @@
     width: 50%;
 }
 
-
-
 .heroButtons {
     display: inline-flex;
     justify-content: flex-end;
@@ -55,12 +53,13 @@
     text-align: right;
 }
 
-.heroButtons button {
+.heroButtons a {
     display: inline-flex;
+    text-decoration: none;
     flex-direction: row;
     align-items: center;
     border-radius: 8px;
-    font-size: clamp(0.9375rem, 0.8vw + 0.75rem, 1.875rem);
+    font-size: var(--text-sm);
     padding: 10px 20px;
     margin: 10px 10px;
     gap: 10px;
@@ -75,6 +74,7 @@
 
 .exploreAction {
     background-color: white;
+    color: var(--charcoal-black);
 }
 
 .callAction,

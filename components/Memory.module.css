@@ -5,7 +5,7 @@
     justify-content: center;
 }
 
-.memoryTitle h1 {
+.memory .eyebrow {
     padding-top: 20px;
     margin-left: 20px;
     color: var(--dark-red);
@@ -33,7 +33,7 @@
     display: flex;
     justify-content: center;
     flex-direction: row;
-    font-size: clamp(0.875rem, 0.3vw + 1rem, 1.5rem);
+    font-size: var(--text-base);
 }
 
 @media (max-width: 1023px) {
