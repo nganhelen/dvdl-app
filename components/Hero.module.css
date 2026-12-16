@@ -16,7 +16,6 @@
 .heroImg {
     width: 100%;
     height: 100vh;
-    z-index: 5;
     object-fit: cover;
     object-position: right;
 }
@@ -24,6 +23,7 @@
 .heroSection h1 {
     text-align: right;
     align-content: right;
+    line-height: 1.5em;
 }
 
 .heroSection h2 {
@@ -92,7 +92,6 @@
     .heroLogo {
         width: 56px;
         min-width: 52px;
-        margin-top: 30px;
         left: 20px;
         top: 20px;
         z-index: 15;
@@ -104,10 +103,6 @@
     .callAction,
     .exploreAction {
         min-height: 44px;
-    }
-
-    .heroButtons button {
-        padding: 5px 10px;
     }
 
     .heroContent {

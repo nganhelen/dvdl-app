@@ -99,8 +99,16 @@
 
 .drivingBus {
     display: inline-block;
-    color: #006700;
+    color: var(--dark-green);
     animation: drive-across 1.8s linear infinite;
+}
+
+.formStatus {
+    min-height: 4rem;
+}
+
+.formStatus p {
+    margin: 10px 0 0;
 }
 
 @keyframes drive-across {

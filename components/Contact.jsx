@@ -63,17 +63,14 @@ export default function Contact() {
                             <span>{status === "sending" ? t.contact.sendingBtn : t.contact.submitBtn}</span>
                             <ArrowRight size={18} />
                         </button>
-                        {status === "sent" && (
-                            <p className={styles.successMsg} role="status">
-                                {t.contact.sentMsg}
-                            </p>
-                        )}
-
-                        {status === "error" && (
-                            <p className={styles.errorMsg} role="alert">
-                                {t.contact.errorMsg}
-                            </p>
-                        )}
+                        <div className={styles.formStatus}>
+                            {status === "sent" && (
+                                <p className={styles.successMsg} role="status">{t.contact.sentMsg}</p>
+                            )}
+                            {status === "error" && (
+                                <p className={styles.errorMsg} role="alert">{t.contact.errorMsg}</p>
+                            )}
+                        </div>
                     </form>
                 </Reveal>
             </div>

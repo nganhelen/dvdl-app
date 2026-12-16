@@ -30,8 +30,6 @@
 
 body {
     margin: 0;
-    background: var(--background);
-    color: var(--foreground);
     font-family: 'Be Vietnam Pro', sans-serif;
     font-size: var(--text-base);
     line-height: 1.65;
@@ -67,8 +65,8 @@ span {
 .scroll-top {
     position: fixed;
     border: none;
-    right: 24px;
-    bottom: 24px;
+    right: calc(24px + env(safe-area-inset-right, 0px));
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     width: 52px;
     height: 52px;
     padding: 0;
@@ -84,38 +82,37 @@ span {
 }
 
 .scroll-top:hover {
-    background-color: #006700;
+    background-color: var(--dark-green);
     transform: translateY(-2px);
 }
 
 /* RESPONSIVE */
 @media (max-width: 1023px) {
     p {
-        font-size: 1.2rem;
+        font-size: var(--text-lg);
     }
 }
 
 @media (max-width: 767px) {
     span {
-        font-size: 0.925rem;
+        font-size: var(--text-sm);
     }
 
     p {
-        font-size: 0.925rem;
+        font-size: var(--text-sm);
         line-height: 1.6;
-        padding: 10px;
     }
 
     .scroll-top {
         width: 44px;
         height: 44px;
-        right: 16px;
-        bottom: 16px;
+        right: calc(16px + env(safe-area-inset-right, 0px));
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     }
 }
 
 @media (min-width: 1440px) {
     p {
-        font-size: 1.625rem;
+        font-size: var(--text-xl);
     }
 }

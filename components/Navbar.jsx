@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { Globe } from "lucide-react";
+import { useRef, useState } from "react";
+import { Globe, Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import styles from "./Navbar.module.css";
 import { siteConfig } from "@/data/siteConfig";
@@ -19,58 +19,47 @@ export default function Navbar({ isScrolled = false }) {
     { id: "contact", label: t.nav.contact, href: "#contact" },
   ];
 
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
-        setIsMenuOpen(false);
-      }
-    };
-
-    const handleClickOutside = (e) => {
-      if (headerRef.current && !headerRef.current.contains(e.target)) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("mousedown", handleClickOutside);
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("mousedown", handleClickOutside);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
   const handleLinkClick = () => {
     setIsMenuOpen(false);
   };
 
   return (
-    <nav ref={headerRef} className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""}`}>
-      {navItems.map((item) => (
-        <a key={item.id} href={item.href} onClick={handleLinkClick}>{item.label}</a>
-      ))}
-      <div className={styles.langSwitch}>
-        <Globe size={16} />
-        <button
-          type="button"
-          onClick={() => toggleLang("vi")}
-          className={lang === "vi" ? styles.active : ""}>VI</button>
-        <span style={{ fontSize: 16 }}>/</span>
-        <button
-          type="button"
-          onClick={() => toggleLang("en")}
-          className={lang === "en" ? styles.active : ""}>EN</button>
+    <nav
+      ref={headerRef}
+      aria-label="Main navigation"
+      className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""}`}
+    >
+      <button
+        type="button"
+        className={styles.menuToggle}
+        onClick={() => setIsMenuOpen((prev) => !prev)}
+        aria-expanded={isMenuOpen}
+        aria-controls="primary-nav-links"
+        aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+      >
+        {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
+      <div
+        id="primary-nav-links"
+        className={`${styles.navLinks} ${isMenuOpen ? styles.open : ""}`}
+      >
+        {navItems.map((item) => (
+          <a key={item.id} href={item.href} onClick={handleLinkClick}>{item.label}</a>
+        ))}
+        <div className={styles.langSwitch} role="group" aria-label="Language switch">
+          <button
+            type="button"
+            className={lang === "vi" ? styles.active : ""}
+            onClick={() => { toggleLang("vi"); }}>VI</button>
+          <span>/</span>
+          <button
+            type="button"
+            className={lang === "en" ? styles.active : ""}
+            onClick={() => { toggleLang("en"); }}
+          >EN</button>
+        </div>
+        <a href={`tel:${siteConfig.phone}`} onClick={handleLinkClick}>Hotline</a>
       </div>
-      <a href={`tel:${siteConfig.phone}`}>Hotline</a>
     </nav>
   );
 }

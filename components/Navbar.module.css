@@ -9,10 +9,15 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 32px;
     background: transparent;
     color: white;
-    z-index: 10;
+    z-index: 25;
+}
+
+.navLinks {
+    display: flex;
+    align-items: center;
+    gap: 32px;
 }
 
 .navbar a,
@@ -63,6 +68,10 @@
     flex-shrink: 0;
 }
 
+.navbar .menuToggle {
+    display: none;
+}
+
 @media (min-width: 1440px) {
     .navbar {
         margin-top: 40px;
@@ -73,15 +82,13 @@
 @media (max-width: 1023px) {
     .navbar {
         top: 24px;
-        margin-top: 30px;
-        padding: 0 20px 0 84px;
-        gap: 14px;
-        font-size: var(--text-sm);
-        overflow-x: auto;
-        scrollbar-width: none;
     }
 
-    .navbar::-webkit-scrollbar {
+    .navLinks {
+        gap: 14px;
+    }
+
+    .navLinks::-webkit-scrollbar {
         display: none;
     }
 
@@ -99,30 +106,61 @@
 
 @media (max-width: 767px) {
     .navbar {
-        top: 14px;
-        left: 72px;
-        width: calc(100% - 80px);
-        padding: 0;
-        gap: 8px;
-        justify-content: flex-start;
-        overflow-x: auto;
-        scrollbar-width: none;
+        top: 40px;
+        left: 0;
+        width: 100%;
+        margin-top: 0;
+        padding: 0 16px 0 72px;
+        justify-content: flex-end;
         font-size: var(--text-sm);
     }
 
-    .navbar::-webkit-scrollbar {
-        display: none;
+    .navbar .menuToggle {
+        display: inline-flex;
+        z-index: 15;
+        color: white;
     }
 
-    .navbar a {
+    .navLinks {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 16px;
+        min-width: 220px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 14px;
+        border-radius: 12px;
+        background-color: var(--mint-white);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+        color: var(--pine-green);
+        z-index: 30;
+    }
+
+    .navLinks.open {
+        display: flex;
+    }
+
+    .navLinks a {
         min-height: 44px;
-        display: inline-flex;
-        align-items: center;
-        padding: 0 6px;
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--pine-green);
+    }
+
+    .navLinks a:hover {
+        color: var(--dark-red);
+    }
+
+    .langSwitch {
+        padding-top: 8px;
+        justify-content: flex-start;
     }
 
     .navbar button {
         font-size: var(--text-sm);
-        padding: 0 4px;
+        padding: 0 6px;
+        color: var(--pine-green);
     }
 }

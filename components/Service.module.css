@@ -42,7 +42,6 @@
     flex-direction: column;
     background-color: white;
     align-items: stretch;
-    padding-bottom: 30px;
 }
 
 .serviceType a {
@@ -54,7 +53,6 @@
     align-items: center;
     margin: auto 20px;
     margin-inline: 20px;
-    padding-top: 16px;
 }
 
 .serviceType a:hover {
