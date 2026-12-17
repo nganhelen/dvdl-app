@@ -47,6 +47,7 @@ export default function Navbar({ isScrolled = false }) {
           <a key={item.id} href={item.href} onClick={handleLinkClick}>{item.label}</a>
         ))}
         <div className={styles.langSwitch} role="group" aria-label="Language switch">
+          <Globe size={16} />
           <button
             type="button"
             className={lang === "vi" ? styles.active : ""}

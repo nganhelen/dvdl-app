@@ -15,7 +15,7 @@ export default function Hero() {
         <div className={styles.heroSection} id="hero-section">
             <Navbar />
             <Image src={logo} alt="Logo" className={styles.heroLogo} />
-            <Image src={heroImg} alt="Hero banner" className={styles.heroImg} />
+            <Image src={heroImg} alt="Hero banner" className={styles.heroImg} loading="eager" />
             <div className={styles.heroContent}>
                 <h1>{t.hero.companyName}</h1>
                 <h2>{t.hero.slogan}</h2>

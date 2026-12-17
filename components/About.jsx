@@ -15,7 +15,7 @@ export default function About() {
 
             <Reveal variant="right" delay={0}>
                 <div className={styles.aboutImage}>
-                    <Image src={aboutImg} />
+                    <Image src={aboutImg} alt=""/>
                     <div className={styles.sinceTag}>
                         <div className={styles.since}>SINCE</div>
                         <div>{siteConfig.foundedYear}</div>
